@@ -18,17 +18,18 @@
         @property --hero-glow {
             syntax: '<color>';
             inherits: true;
-            initial-value: #0288D1; 
+            initial-value: #e67a07; 
         }
 
         /* --- STRICT GOOGLE MATERIAL THEME VARIABLES --- */
         :root {
             --bg-main: #202124;
             --bg-nav: rgba(32, 33, 36, 0.98);
-            --hero-glow: #0288D1; /* Ocean Blue */
+            --hero-glow: #e67a07; /* Saffron */
             --text-primary: #e8eaed;
             --text-secondary: #9aa0a6;
             --accent: #8ab4f8;
+            --link-color: #abc7ed;
             --btn-bg: #ffffff; /* Crisp white button for dark mode */
             --btn-text: #202124; 
             --btn-hover: #e8eaed; /* Soft Google-grey hover state */
@@ -262,7 +263,7 @@
             transition: background-color 0.75s ease-in-out, opacity 0.4s ease;
             pointer-events: none; 
             z-index: 1;
-            opacity: 0.15;
+            opacity: 0.35;
         }
 
         [data-theme="light"] .about-glow { opacity: 0; }
@@ -343,7 +344,7 @@
             border: 1px solid transparent; 
             border-radius: 24px; 
             font-size: 16px; 
-            font-weight: 500; 
+            font-weight: 700; 
             letter-spacing: 0.25px; 
             text-decoration: none;
             cursor: pointer; 
@@ -510,7 +511,7 @@
             </div>
 
             <div class="about-footer">
-                <a href="/" class="btn-primary">Return to the Archive</a>
+                <a href="/" class="btn-primary">Return to Library</a>
             </div>
         </section>
     </main>
