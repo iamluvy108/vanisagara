@@ -19,16 +19,16 @@
         @property --hero-glow {
             syntax: '<color>';
             inherits: true;
-            initial-value: #0288D1;
+            initial-value: #e67a07;
         }
 
         /* --- STRICT GOOGLE MATERIAL THEME VARIABLES --- */
         :root {
             --bg-main: #202124;
             --bg-nav: rgba(32, 33, 36, 0.98);
-            --hero-glow: #0288D1; /* Ocean Blue */
+            --hero-glow: #e67a07; /* Dark Saffron */
             --text-primary: #e8eaed;
-            --text-secondary: #9aa0a6;
+            --text-secondary: #e8eaed;
             --accent: #8ab4f8;
             --btn-bg: #ffffff; /* Crisp white button for dark mode */
             --btn-text: #202124; 
@@ -58,7 +58,7 @@
             --bg-main: #ffffff;
             --bg-nav: rgba(255, 255, 255, 0.98);
             --text-primary: #202124;
-            --text-secondary: #5f6368;
+            --text-secondary: #202124;
             --accent: #1a73e8;
             --btn-bg: #1a73e8; /* Google Workspace Light Mode CTA */
             --btn-text: #ffffff; 
@@ -180,7 +180,7 @@
 
         /* --- HERO SECTION --- */
         .hero { position: relative; height: 100vh; height: 100dvh; z-index: 1; background-color: var(--bg-main); overflow: hidden; transition: background-color 0.4s ease; display: flex; justify-content: center; }
-        .hero-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--hero-glow); -webkit-mask-image: radial-gradient(circle at 75% 50%, black 0%, transparent 65%); mask-image: radial-gradient(circle at 75% 50%, black 0%, transparent 65%); transition: background-color 0.75s ease-in-out, opacity 0.4s ease; pointer-events: none; z-index: 1; opacity: 0.15; }
+        .hero-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--hero-glow); -webkit-mask-image: radial-gradient(circle at 75% 50%, black 0%, transparent 65%); mask-image: radial-gradient(circle at 75% 50%, black 0%, transparent 65%); transition: background-color 0.75s ease-in-out, opacity 0.4s ease; pointer-events: none; z-index: 1; opacity: 0.5; }
         [data-theme="light"] .hero-glow { opacity: 0; } /* Hue completely hidden in light mode */
         .hero::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100px; background: linear-gradient(to bottom, transparent, var(--bg-main)); pointer-events: none; z-index: 10; }
         .hero-container { position: relative; display: flex; align-items: center; justify-content: flex-start; width: 100%; max-width: 1600px; height: 100%; margin: 0 auto; padding: 60px 12% 0 12%; }
@@ -302,7 +302,7 @@
             .hamburger svg, .theme-toggle svg { display: block; }
             .nav-links, .nav-divider { display: none; }
 
-            .hero-glow { -webkit-mask-image: radial-gradient(circle at 50% 40%, black 0%, transparent 65%); mask-image: radial-gradient(circle at 50% 40%, black 0%, transparent 65%); opacity: 0.15; }
+            .hero-glow { -webkit-mask-image: radial-gradient(circle at 50% 80%, black 0%, transparent 65%); mask-image: radial-gradient(circle at 50% 80%, black 0%, transparent 65%); opacity: 0.5; }
 
             .mobile-menu-overlay { display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; background-color: var(--bg-main); z-index: 9998; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 8%; opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s ease; }
             .mobile-menu-overlay.active { opacity: 1; visibility: visible; }
@@ -316,19 +316,18 @@
             .mobile-menu-divider { width: 100%; height: 1px; background: var(--border); margin: 8px 0; }
             .mobile-menu-footer { display: none; }
 
-            .hero { height: var(--app-height, 100vh) !important; min-height: var(--app-height, 100vh) !important; max-height: var(--app-height, 100vh) !important; }
+            /* NON-OVERLAPPING MOBILE HERO LAYOUT FOR ALL ZOOM LEVELS */
+            .hero { height: auto !important; min-height: 100dvh !important; max-height: none !important; overflow: hidden; }
+            .hero-container { flex-direction: column; text-align: center; align-items: center; justify-content: space-between; height: auto; min-height: 100dvh; padding-top: calc(56px + 4vh); padding-bottom: 0; padding-left: 5%; padding-right: 5%; }
+            .hero-content { flex: 0 0 auto; align-items: center; max-width: 100%; width: 100%; z-index: 15; padding-bottom: 0; }
             
-            /* LIFTED CONTENT ON MOBILE: Adjusted padding-top/bottom to shift everything upwards */
-            .hero-container { flex-direction: column; text-align: center; align-items: center; justify-content: flex-start; padding-top: 10vh; padding-left: 5%; padding-right: 5%; }
-            .hero-content { align-items: center; max-width: 100%; z-index: 15; padding-bottom: 40vh; }
+            .hero h1 { font-size: clamp(36px, 10.5vw, 56px); margin-bottom: 20px; }
             
-            .hero h1 { font-size: clamp(38px, 11vw, 60px); margin-bottom: 24px; }
+            .hero p { font-size: 15px; margin-bottom: 24px; padding: 0 10px; line-height: 1.5; color: var(--text-primary); text-align: justify; text-justify: inter-word; hyphens: none; -webkit-hyphens: none; } 
             
-            .hero p { font-size: 15px; margin-bottom: 32px; padding: 0 10px; line-height: 1.5; color: var(--text-primary); text-align: justify; text-justify: inter-word; hyphens: none; -webkit-hyphens: none; } 
-            
-            .divider { justify-content: center; margin-bottom: 32px; }
-            .hero-image { position: absolute; height: auto; max-height: 40vh; max-width: 80%; bottom: 0 !important; left: 50%; transform: translateX(-50%); z-index: 2; -webkit-mask-image: none !important; mask-image: none !important; }
-            .hero::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 20vh; background: linear-gradient(to bottom, transparent 0%, var(--bg-main) 85%, var(--bg-main) 100%); z-index: 10; pointer-events: none; }
+            .divider { justify-content: center; margin-bottom: 24px; }
+            .hero-image { position: relative !important; bottom: auto !important; left: auto !important; right: auto !important; transform: none !important; margin: 28px auto 0 auto; height: auto; max-height: 38vh; width: auto; max-width: 82%; object-fit: contain; object-position: bottom center; z-index: 2; flex-shrink: 0; -webkit-mask-image: none !important; mask-image: none !important; }
+            .hero::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 14vh; background: linear-gradient(to bottom, transparent 0%, var(--bg-main) 85%, var(--bg-main) 100%); z-index: 10; pointer-events: none; }
 
             .library { position: relative; z-index: 20; background-color: var(--bg-main); padding-top: 40px !important; padding-bottom: 180px !important; scroll-margin-top: 56px !important; height: auto !important; }
             .library-title { text-align: left; font-size: 24px; font-weight: 500; padding: 0 5%; margin-bottom: 24px; }
@@ -419,7 +418,7 @@
                     </div>
                     
                     <p>We deliver high-fidelity, scientifically typeset digital editions of Śrīla Prabhupāda's original books as PDFs in 4K resolution.</p>
-                    <button class="btn-primary" onclick="scrollToLibrary()">Explore the Archive</button>
+                    <button class="btn-primary" onclick="scrollToLibrary()">Explore Library</button>
                 </div>
                 
 				<img id="prabhupada-img" src="images/edited/prabhupada.webp" alt="Śrīla Prabhupāda" class="hero-image">
@@ -428,7 +427,7 @@
 
         <section class="library" id="library-section">
             <div class="library-content">
-                <h2 class="library-title">Explore the Archive</h2>
+                <h2 class="library-title">Explore Library</h2>
                 
 				<!-- Book Level Categories: (1) Foundational; (2) Keystone; (3) Advanced; (4) Apex; (5) Esoteric -->
 				
