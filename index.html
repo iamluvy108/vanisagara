@@ -464,10 +464,10 @@
                 flex-direction: column;
                 text-align: center;
                 align-items: center;
-                justify-content: flex-end;
+                justify-content: flex-start;
                 height: auto;
                 min-height: 100svh;
-                padding-top: calc(56px + 24px);
+                padding-top: calc(56px + 20px);
                 padding-bottom: 0;
                 padding-left: 5%;
                 padding-right: 5%;
@@ -481,6 +481,7 @@
                 z-index: 12;
                 padding-top: 0;
                 padding-bottom: 0;
+                margin-top: 8px;
                 transform: none;
                 margin-bottom: 0;
             }
@@ -543,19 +544,19 @@
             
             .google-modal-box { border-radius: 28px; width: 92vw !important; max-height: 85vh; position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) scale(0.95) !important; }
             .modal-overlay.active .google-modal-box { transform: translate(-50%, -50%) scale(1) !important; }
-            .google-banner { height: 200px; }
+            .google-banner { height: 200px; overflow: visible !important; }
             
-            .google-banner-fade { display: block; height: 100% !important; bottom: 0 !important; background: linear-gradient(to top, var(--modal-bg) 8%, rgba(32, 33, 36, 0.35) 55%, transparent 100%) !important; }
-            [data-theme="light"] .google-banner-fade { background: linear-gradient(to top, var(--modal-bg) 8%, rgba(255, 255, 255, 0.35) 55%, transparent 100%) !important; }
+            .google-banner-fade { display: block; height: 115% !important; bottom: -18px !important; background: linear-gradient(to top, var(--modal-bg) 16%, rgba(32, 33, 36, 0.45) 55%, transparent 100%) !important; z-index: 4 !important; }
+            [data-theme="light"] .google-banner-fade { background: linear-gradient(to top, var(--modal-bg) 16%, rgba(255, 255, 255, 0.45) 55%, transparent 100%) !important; }
             
             /* ZERO PADDING ALIGNMENT FOR MOBILE TEXT OVERLAP */
-            .google-content { padding: 0 24px 24px 24px !important; margin-top: -16px; }
-            .google-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; margin-top: 0; }
+            .google-content { padding: 0 24px 24px 24px !important; margin-top: -16px; background: transparent !important; z-index: 5 !important; }
+            .google-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; margin-top: 0; position: relative; z-index: 6; }
             .google-tags { margin-bottom: 12px; }
             .google-actions { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 12px; }
             .google-btn { width: 100%; justify-content: center; }
             .google-desc { font-size: 14px; margin-bottom: 24px !important; }
-            .google-close { top: 12px; right: 12px; width: 36px; height: 36px; }
+            .google-close { top: 12px; right: 12px; width: 36px; height: 36px; z-index: 30; }
         }
     </style>
 </head>
