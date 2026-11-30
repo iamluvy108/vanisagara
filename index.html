@@ -4,7 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vāṇīsāgara (Homepage)</title>
-	<link rel="preload" as="image" href="images/edited/prabhupada.webp">
+
+    <!-- EARLY CONNECTION & ASSET PREFETCH -->
+    <link rel="preconnect" href="https://kjwtpsnlcqbnxrwclwyr.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://github.com" crossorigin>
+    <link rel="preload" as="image" href="images/edited/prabhupada.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="book covers/bg-cover.webp">
+    <link rel="preload" as="image" href="book covers/ttpm-cover.webp">
+    <link rel="preload" as="image" href="book covers/bbd-cover.webp">
+    <link rel="preload" as="image" href="book covers/ejop-cover.webp">
+    <link rel="preload" as="image" href="book covers/sbkc-cover.webp">
     
     <!-- PREVENTS THEME FLASHING ON PAGE LOAD -->
     <script>
@@ -15,18 +24,11 @@
     </script>
 
     <style>
-        /* --- ENABLE SMOOTH GRADIENT COLOR FADING --- */
-        @property --hero-glow {
-            syntax: '<color>';
-            inherits: true;
-            initial-value: #e67a07;
-        }
-
         /* --- STRICT GOOGLE MATERIAL THEME VARIABLES --- */
         :root {
             --bg-main: #202124;
-            --bg-nav: rgba(32, 33, 36, 0.98);
-            --hero-glow: #e67a07; /* Saffron */
+            --bg-nav: rgba(32, 33, 36, 0.96);
+            --hero-glow: rgba(230, 122, 7, 0.35); /* Subtle warm editorial wash */
             --text-primary: #e8eaed;
             --text-secondary: #e8eaed;
             --accent: #8ab4f8;
@@ -52,11 +54,17 @@
             --info-color: var(--sys-yellow);
             --info-border: var(--border);
             --info-hover-bg: rgba(251, 188, 4, 0.1);
+
+            /* Theme-Adaptive Tooltip Variables (White in Dark Mode) */
+            --tooltip-bg: #ffffff;
+            --tooltip-text: #202124;
+            --tooltip-border: rgba(0, 0, 0, 0.12);
         }
 
         [data-theme="light"] {
             --bg-main: #ffffff;
-            --bg-nav: rgba(255, 255, 255, 0.98);
+            --bg-nav: rgba(255, 255, 255, 0.96);
+            --hero-glow: rgba(214, 138, 56, 0.08);
             --text-primary: #202124;
             --text-secondary: #202124;
             --accent: #1a73e8;
@@ -82,6 +90,11 @@
             --info-color: #000000;
             --info-border: var(--sys-yellow);
             --info-hover-bg: #eab000;
+
+            /* Theme-Adaptive Tooltip Variables (Black in Light Mode) */
+            --tooltip-bg: #202124;
+            --tooltip-text: #ffffff;
+            --tooltip-border: rgba(255, 255, 255, 0.14);
         }
 
         html { 
@@ -106,21 +119,18 @@
         body {
             background-color: var(--bg-main);
             color: var(--text-primary);
-            transition: background-color 0.4s ease, color 0.4s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
-		
-		/* --- THE ANTI-BLUR ENGINE --- */
-        #main-content, .book-item, .book-cover-wrapper, .modal-box, .google-modal-box {
+        
+        /* --- THE ANTI-BLUR ENGINE (Scoped to interactive cards/modals only to prevent scroll stutter) --- */
+        .book-item, .book-cover-wrapper, .modal-box, .google-modal-box {
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            transform-style: preserve-3d;
-            perspective: 1000px;
-            will-change: transform, opacity;
         }
-		
-		/* --- BUTTON HARDWARE ACCELERATION (Anti-Blur) --- */
+        
+        /* --- BUTTON HARDWARE ACCELERATION (Anti-Blur) --- */
         .btn-primary, .theme-toggle, .hamburger, .modal-info-badge {
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
@@ -137,24 +147,24 @@
         }
 
         #main-content {
-            animation: appEnter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+            animation: appEnter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
             width: 100%;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         #main-content.page-exit {
-            transform: translateY(-15px);
+            transform: translateY(-12px);
             opacity: 0;
         }
 
         @keyframes appEnter {
-            0% { transform: translateY(20px); opacity: 0; }
+            0% { transform: translateY(12px); opacity: 0; }
             100% { transform: translateY(0); opacity: 1; }
         }
 
         /* --- GOOGLE WORKSPACE NAVIGATION --- */
-        nav { position: fixed; top: 0; width: 100%; height: 64px; background: var(--bg-nav); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: space-between; padding: 0 12%; z-index: 100; border-bottom: 1px solid var(--border); transition: background 0.4s ease; }
+        nav { position: fixed; top: 0; width: 100%; height: 64px; background: var(--bg-nav); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: space-between; padding: 0 12%; z-index: 100; border-bottom: 1px solid var(--border); transition: background 0.3s ease; }
         .nav-brand { display: flex; align-items: center; justify-content: center; height: 100%; text-decoration: none; }
         
         /* PERFECTLY CENTERED DESKTOP LOGO */
@@ -179,13 +189,26 @@
         [data-theme="light"] .logo-dark { display: none; }
 
         /* --- HERO SECTION --- */
-        .hero { position: relative; height: 100vh; height: 100dvh; z-index: 1; background-color: var(--bg-main); overflow: hidden; transition: background-color 0.4s ease; display: flex; justify-content: center; }
-        .hero-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--hero-glow); -webkit-mask-image: radial-gradient(circle at 75% 50%, black 0%, transparent 65%); mask-image: radial-gradient(circle at 75% 50%, black 0%, transparent 65%); transition: background-color 0.75s ease-in-out, opacity 0.4s ease; pointer-events: none; z-index: 1; opacity: 0.35; }
-        [data-theme="light"] .hero-glow { opacity: 0; } /* Hue completely hidden in light mode */
-        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100px; background: linear-gradient(to bottom, transparent, var(--bg-main)); pointer-events: none; z-index: 10; }
+        .hero { position: relative; height: 100vh; height: 100dvh; z-index: 1; background-color: var(--bg-main); overflow: hidden; transition: background-color 0.3s ease; display: flex; justify-content: center; }
+        /* Replace the .hero-glow rule with this */
+		.hero-glow {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: radial-gradient(circle at 75% 50%, var(--hero-glow) 0%, transparent 65%);
+			transition: opacity 0.35s ease;
+			pointer-events: none;
+			z-index: 1;
+		}
+		[data-theme="light"] .hero-glow {
+			opacity: 0;
+		}
+        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 110px; background: linear-gradient(to bottom, transparent 0%, var(--bg-main) 90%, var(--bg-main) 100%); pointer-events: none; z-index: 5; }
         .hero-container { position: relative; display: flex; align-items: center; justify-content: flex-start; width: 100%; max-width: 1600px; height: 100%; margin: 0 auto; padding: 60px 12% 0 12%; }
         
-        .hero-content { flex: 1; max-width: 42%; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 60px; }
+        .hero-content { flex: 1; max-width: 42%; z-index: 10; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 60px; }
         .hero h1 { display: block; width: fit-content; font-size: clamp(48px, 7vw, 100px); line-height: 1.1; margin-bottom: 24px; letter-spacing: -1px; }
         .hero-title-text { display: block; white-space: nowrap; font-weight: 500; }
         .hero-subtitle { display: block; font-size: 0.45em; color: var(--text-secondary); margin-top: 4px; white-space: nowrap; font-weight: 400; letter-spacing: 0; }
@@ -203,17 +226,16 @@
         }
         
         .btn-primary:active { transform: scale(0.98); opacity: 0.9; transition: transform 0.1s; }
-        .hero-image { position: absolute; bottom: 0; right: 5%; height: 85vh; max-height: 100%; width: auto; max-width: 48%; object-fit: contain; object-position: bottom right; display: block; z-index: 2; filter: drop-shadow(0 10px 30px rgba(0,0,0,0.2)); pointer-events: none; transition: opacity 0.5s ease; }
+        .hero-image { position: absolute; bottom: 0; right: 5%; height: 85vh; max-height: 100%; width: auto; max-width: 48%; object-fit: contain; object-position: bottom right; display: block; z-index: 2; filter: drop-shadow(0 10px 30px rgba(0,0,0,0.2)); pointer-events: none; transition: opacity 0.3s ease; }
 
         /* --- LIBRARY SECTION (MATERIAL CARDS) --- */
-        .library { position: relative; width: 100%; padding: 120px 0 120px; z-index: 11; background-color: var(--bg-main); transition: background-color 0.4s ease; min-height: 100vh; }
-        .library-title { font-size: 36px; font-weight: 400; margin-bottom: 40px; letter-spacing: 0; padding: 0 12%; text-align: left; }
+        .library { position: relative; width: 100%; padding: 88px 0 120px; z-index: 15; background-color: var(--bg-main); transition: background-color 0.3s ease; min-height: 100vh; }
         
         /* 4 COLUMNS FOR LARGER BOOKS */
         .netflix-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5vw; padding: 0 12% 60px 12%; width: 100%; }
         
-        .book-item { position: relative; width: 100%; aspect-ratio: 2 / 3; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), z-index 0.3s; z-index: 1; }
-        .book-item:nth-child(1) { animation-delay: 0.1s; } .book-item:nth-child(2) { animation-delay: 0.15s; } .book-item:nth-child(3) { animation-delay: 0.2s; } .book-item:nth-child(4) { animation-delay: 0.25s; }
+        .book-item { position: relative; width: 100%; aspect-ratio: 2 / 3; opacity: 0; transform: translateY(14px); animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), z-index 0.25s; z-index: 1; }
+        .book-item:nth-child(1) { animation-delay: 0.04s; } .book-item:nth-child(2) { animation-delay: 0.08s; } .book-item:nth-child(3) { animation-delay: 0.12s; } .book-item:nth-child(4) { animation-delay: 0.16s; }
         .book-cover-wrapper { position: relative; display: block; width: 100%; height: 100%; transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1); }
         
         .book-cover { width: 100%; height: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; background-color: var(--card-bg); box-shadow: var(--google-shadow); transition: box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1); border: 1px solid var(--border); display: block; }
@@ -227,38 +249,139 @@
         /* --- DYNAMIC MODAL INFO BADGE --- */
         .modal-info-badge { width: 40px; height: 40px; background-color: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-color); border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 16px; font-weight: 500; cursor: pointer; transition: background-color 0.2s ease; flex-shrink: 0; }
         .modal-info-badge:hover { background-color: var(--info-hover-bg); }
-		.modal-info-badge:active { transform: scale(0.9) translateZ(0); }
+        .modal-info-badge:active { transform: scale(0.9) translateZ(0); }
 
-        /* --- MATERIAL 3 NOTIFICATION (Info Modal) --- */
+        /* --- MATERIAL 3 NOTIFICATION (Info Modal - Compact M3 Proportions) --- */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; z-index: 99999 !important; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
-        #infoModal { z-index: 1001; }
+        #infoModal { z-index: 100001 !important; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
-        .modal-box { background-color: var(--modal-bg); border-radius: 28px; width: 440px; max-width: 90vw; text-align: left; transform: scale(0.95); opacity: 0; transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s ease; display: flex; flex-direction: column; box-shadow: var(--google-shadow-hover); touch-action: auto !important; }
-        .modal-overlay.active .modal-box { transform: scale(1); opacity: 1; }
-        .modal-text-container { padding: 24px 24px 20px; }
-        .modal-title { font-size: 24px; font-weight: 400; color: var(--text-primary); margin-bottom: 16px; }
-        .info-text { font-size: 14px; font-weight: 400; color: var(--text-secondary); line-height: 1.5; letter-spacing: 0.2px; text-align: justify; text-justify: inter-word; hyphens: none; -webkit-hyphens: none; }
-        .modal-actions { display: flex; justify-content: flex-end; padding: 8px 24px 24px; gap: 8px; }
         
-        .modal-btn.confirm { background: transparent; color: var(--accent); padding: 8px 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.25px; border: none; border-radius: 4px; cursor: pointer; transition: background-color 0.2s ease; }
+        .modal-box {
+            background-color: var(--modal-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            width: 340px;
+            max-width: calc(100vw - 32px);
+            text-align: left;
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+            touch-action: auto !important;
+        }
+        .modal-overlay.active .modal-box { transform: scale(1); opacity: 1; }
+        .modal-text-container { padding: 24px 24px 12px 24px; }
+        .modal-title { font-size: 20px; font-weight: 500; color: var(--text-primary); margin-bottom: 12px; letter-spacing: -0.2px; }
+        .info-text {
+            font-size: 13.5px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            letter-spacing: 0.1px;
+            text-align: left;
+            opacity: 0.9;
+        }
+        .info-text p + p { margin-top: 10px; }
+        .modal-actions { display: flex; justify-content: flex-end; padding: 8px 20px 18px 20px; gap: 8px; }
+        
+        .modal-btn.confirm { background: transparent; color: var(--accent); padding: 8px 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.2px; border: none; border-radius: 20px; cursor: pointer; transition: background-color 0.2s ease; }
         .modal-btn.confirm:hover { background-color: var(--icon-hover); }
 
         /* --- MATERIAL 3 ITEM DIALOG (Netflix Layout / M3 Specs) --- */
-        .google-modal-box { background-color: var(--modal-bg); border-radius: 28px; width: 600px; max-width: 90vw; text-align: left; transform: scale(0.95); opacity: 0; transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s ease; display: flex; flex-direction: column; box-shadow: var(--google-shadow-hover); position: relative; overflow: hidden !important; height: auto !important; max-height: 90vh; touch-action: auto !important; }
+        .google-modal-box { background-color: var(--modal-bg); border-radius: 28px; width: 600px; max-width: 90vw; text-align: left; transform: scale(0.95); opacity: 0; transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s ease; display: flex; flex-direction: column; box-shadow: var(--google-shadow-hover); position: relative; overflow: visible !important; height: auto !important; max-height: 90vh; touch-action: auto !important; }
         .modal-overlay.active .google-modal-box { transform: scale(1); opacity: 1; }
         
         .google-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 0, 0, 0.4); border: none; color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 20; transition: background-color 0.2s; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
         .google-close:hover { background-color: rgba(0,0,0,0.6); }
         
-        .google-banner { position: relative; width: 100%; height: 320px; background-size: cover; background-position: top center; background-repeat: no-repeat; flex-shrink: 0; }
+        .google-banner { position: relative; width: 100%; height: 320px; background-size: cover; background-position: top center; background-repeat: no-repeat; flex-shrink: 0; border-top-left-radius: 28px; border-top-right-radius: 28px; overflow: hidden; }
         .google-banner-fade { position: absolute; bottom: -2px; width: 100%; height: 60%; background: linear-gradient(to top, var(--modal-bg) 0%, transparent 100%); display: block; z-index: 1; }
         
         /* EXACT OVERLAP MARGINS TO KEEP TAGS IN SOLID BACKGROUND (SHIFTED CLOSER) */
         .google-content { padding: 0 40px 40px 40px !important; margin-top: -24px; position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1 1 auto !important; min-height: 0; }
         .google-title { font-size: 38px; font-weight: 700; margin-top: 0; color: var(--text-primary); margin-bottom: 12px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex-shrink: 0; letter-spacing: -0.5px; }
         
-        .google-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; flex-shrink: 0; }
-        .google-tag { background-color: var(--icon-hover); color: var(--text-primary); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border: 1px solid rgba(128, 128, 128, 0.25); padding: 4px 12px; border-radius: 16px; font-size: 13px; font-weight: 500; }
+        /* --- TAGS & THEME-ADAPTIVE MINI PILL TOOLTIPS --- */
+        .google-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; flex-shrink: 0; position: relative; z-index: 30; }
+        .google-tag {
+            position: relative;
+            background-color: var(--icon-hover);
+            color: var(--text-primary);
+            backdrop-filter: saturate(180%) blur(12px);
+            -webkit-backdrop-filter: saturate(180%) blur(12px);
+            border: 1px solid rgba(128, 128, 128, 0.25);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: default;
+            user-select: none;
+            -webkit-user-select: none;
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        /* Mini Pill Tooltip Dialog Box (White in Dark Mode, Black in Light Mode) */
+        .tag-tooltip {
+            position: absolute;
+            bottom: calc(100% + 9px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            background-color: var(--tooltip-bg);
+            color: var(--tooltip-text);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--tooltip-border);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.18s cubic-bezier(0.2, 0, 0, 1), transform 0.18s cubic-bezier(0.2, 0, 0, 1), visibility 0.18s;
+            z-index: 100;
+        }
+
+        /* Downward Pointing Arrow */
+        .tag-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--tooltip-bg) transparent transparent transparent;
+        }
+
+        /* Desktop: Strict Hover-Only */
+        @media (hover: hover) and (pointer: fine) {
+            .google-tag:hover {
+                border-color: var(--accent);
+            }
+            .google-tag:hover .tag-tooltip {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Mobile / Touch: Single Active Tap Only */
+        @media (hover: none), (pointer: coarse) {
+            .google-tag.tooltip-active {
+                border-color: var(--accent);
+            }
+            .google-tag.tooltip-active .tag-tooltip {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
         
         /* SCROLLABLE JUSTIFIED DESCRIPTION */
         .google-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 32px; width: 100%; text-align: justify; text-justify: inter-word; hyphens: none; -webkit-hyphens: none; overflow-y: auto; max-height: 35vh; padding-right: 16px; letter-spacing: 0.2px; }
@@ -276,7 +399,7 @@
 
         /* --- DESKTOP PROTECTION FIREWALL --- */
         .hamburger, .mobile-menu-overlay { display: none; }
-        @media (max-width: 1200px) { .netflix-row { grid-template-columns: repeat(3, 1fr); padding: 0 8% 60px 8%; } nav { padding: 0 8%; } .hero-container { padding-left: 8%; } .library-title { padding-left: 8%; } }
+        @media (max-width: 1200px) { .netflix-row { grid-template-columns: repeat(3, 1fr); padding: 0 8% 60px 8%; } nav { padding: 0 8%; } .hero-container { padding-left: 8%; } }
 
         /* --- PREMIUM MOBILE APP MAKEOVER --- */
         @media (max-width: 900px) {
@@ -284,7 +407,7 @@
             * { -webkit-tap-highlight-color: transparent; }
             body { margin: 0; }
 
-            #main-content { animation: mobileFadeIn 0.5s ease forwards !important; transform: none !important; width: 100%; }
+            #main-content { animation: mobileFadeIn 0.35s ease forwards !important; transform: none !important; width: 100%; }
             @keyframes mobileFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
 
             .modal-overlay { overscroll-behavior: contain; }
@@ -302,7 +425,7 @@
             .hamburger svg, .theme-toggle svg { display: block; }
             .nav-links, .nav-divider { display: none; }
 
-            .hero-glow { -webkit-mask-image: radial-gradient(circle at 50% 80%, black 0%, transparent 65%); mask-image: radial-gradient(circle at 50% 80%, black 0%, transparent 65%); opacity: 0.35; }
+            .hero-glow { background: radial-gradient(circle at 50% 80%, var(--hero-glow) 0%, transparent 65%); }
 
             .mobile-menu-overlay { display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; background-color: var(--bg-main); z-index: 9998; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 8%; opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s ease; }
             .mobile-menu-overlay.active { opacity: 1; visibility: visible; }
@@ -316,21 +439,47 @@
             .mobile-menu-divider { width: 100%; height: 1px; background: var(--border); margin: 8px 0; }
             .mobile-menu-footer { display: none; }
 
-            /* NON-OVERLAPPING MOBILE HERO LAYOUT FOR ALL ZOOM LEVELS */
-            .hero { height: auto !important; min-height: 100dvh !important; max-height: none !important; overflow: hidden; }
-            .hero-container { flex-direction: column; text-align: center; align-items: center; justify-content: center; height: auto; min-height: 100dvh; padding-top: calc(56px + 5vh); padding-bottom: 0; padding-left: 5%; padding-right: 5%; }
-            .hero-content { flex: 0 0 auto; align-items: center; max-width: 100%; width: 100%; z-index: 15; padding-bottom: 0; }
+            /* NON-OVERLAPPING MOBILE HERO LAYOUT WITH CLEAN BOTTOM FADE */
+            .hero { position: relative; z-index: 1; height: auto !important; min-height: 100dvh !important; max-height: none !important; overflow: hidden; }
+            .hero-container { flex-direction: column; text-align: center; align-items: center; justify-content: flex-end; height: auto; min-height: 100dvh; padding-top: calc(56px + 5vh); padding-bottom: 0; padding-left: 5%; padding-right: 5%; }
+            .hero-content { flex: 0 0 auto; align-items: center; max-width: 100%; width: 100%; z-index: 12; padding-bottom: 0; }
             
             .hero h1 { font-size: clamp(36px, 10.5vw, 56px); margin-bottom: 20px; }
             
             .hero p { font-size: 15px; margin-bottom: 24px; padding: 0 10px; line-height: 1.5; color: var(--text-primary); text-align: justify; text-justify: inter-word; hyphens: none; -webkit-hyphens: none; } 
             
             .divider { justify-content: center; margin-bottom: 24px; }
-            .hero-image { position: relative !important; bottom: auto !important; left: auto !important; right: auto !important; transform: none !important; margin: 28px auto 0 auto; height: auto; max-height: 38vh; width: auto; max-width: 82%; object-fit: contain; object-position: bottom center; z-index: 2; flex-shrink: 0; -webkit-mask-image: none !important; mask-image: none !important; }
-            .hero::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 14vh; background: linear-gradient(to bottom, transparent 0%, var(--bg-main) 85%, var(--bg-main) 100%); z-index: 10; pointer-events: none; }
+            
+            .hero-image {
+                position: relative !important;
+                bottom: auto !important;
+                left: auto !important;
+                right: auto !important;
+                transform: none !important;
+                margin: 28px auto -6px auto;
+                height: auto;
+                max-height: 38vh;
+                width: auto;
+                max-width: 82%;
+                object-fit: contain;
+                object-position: bottom center;
+                z-index: 2;
+                flex-shrink: 0;
+                filter: none;
+            }
+            .hero::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 18vh;
+                background: linear-gradient(to bottom, transparent 0%, var(--bg-main) 78%, var(--bg-main) 100%);
+                z-index: 8;
+                pointer-events: none;
+            }
 
-            .library { position: relative; z-index: 20; background-color: var(--bg-main); padding-top: 40px !important; padding-bottom: 180px !important; scroll-margin-top: 56px !important; height: auto !important; }
-            .library-title { text-align: left; font-size: 24px; font-weight: 500; padding: 0 5%; margin-bottom: 24px; }
+            .library { position: relative; z-index: 20; background-color: var(--bg-main); padding-top: 44px !important; padding-bottom: 180px !important; scroll-margin-top: 56px !important; height: auto !important; }
             
             .netflix-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 5% 20px 5% !important; justify-items: center; }
             .book-item[style*="visibility: hidden"] { display: none !important; }
@@ -341,7 +490,7 @@
             
             .modal-overlay { align-items: center !important; justify-content: center !important; }
             
-            .google-modal-box { border-radius: 28px; width: 92vw !important; max-height: 85vh; transform: scale(0.95) !important; position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) scale(0.95) !important; }
+            .google-modal-box { border-radius: 28px; width: 92vw !important; max-height: 85vh; position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) scale(0.95) !important; }
             .modal-overlay.active .google-modal-box { transform: translate(-50%, -50%) scale(1) !important; }
             .google-banner { height: 200px; }
             
@@ -362,7 +511,7 @@
 
     <nav>
         <a href="/" class="nav-brand" style="text-decoration: none; color: inherit;">
-            <img src="images/logos/website/transparent/vanisagara-white.webp" alt="Vāṇīsāgara Logo" class="brand-icon logo-dark"><img src="images/logos/website/transparent/vanisagara-black.webp" alt="Vāṇīsāgara Logo" class="brand-icon logo-light">
+            <img src="images/logos/website/transparent/vanisagara-white.webp" alt="Vāṇīsāgara Logo" class="brand-icon logo-dark" decoding="async"><img src="images/logos/website/transparent/vanisagara-black.webp" alt="Vāṇīsāgara Logo" class="brand-icon logo-light" decoding="async">
         </a>
         <div class="nav-controls">
             <ul class="nav-links">
@@ -388,14 +537,14 @@
 
     <!-- FULL-SCREEN MOBILE MENU OVERLAY -->
     <div class="mobile-menu-overlay" id="mobileMenu">
-		<div class="mobile-menu-content">
+        <div class="mobile-menu-content">
             <a href="/">Home</a>
             <div class="mobile-menu-divider"></div>
             <a href="/about-us">About Us</a>
         </div>
         <div class="mobile-menu-footer">
-            <img src="images/logos/website/transparent/vanisagara-white.webp" alt="Logo" class="menu-logo logo-dark">
-            <img src="images/logos/website/transparent/vanisagara-black.webp" alt="Logo" class="menu-logo logo-light">
+            <img src="images/logos/website/transparent/vanisagara-white.webp" alt="Logo" class="menu-logo logo-dark" decoding="async">
+            <img src="images/logos/website/transparent/vanisagara-black.webp" alt="Logo" class="menu-logo logo-light" decoding="async">
         </div>
     </div>
 
@@ -421,16 +570,14 @@
                     <button class="btn-primary" onclick="scrollToLibrary()">Explore Library</button>
                 </div>
                 
-				<img id="prabhupada-img" src="images/edited/prabhupada.webp" alt="Śrīla Prabhupāda" class="hero-image">
+                <img id="prabhupada-img" src="images/edited/prabhupada.webp" alt="Śrīla Prabhupāda" class="hero-image" fetchpriority="high" decoding="async">
             </div>
         </header>
 
         <section class="library" id="library-section">
             <div class="library-content">
-                <h2 class="library-title">Explore Library</h2>
+                <!-- Book Level Categories: (1) Foundational; (2) Keystone; (3) Advanced; (4) Apex; (5) Esoteric -->
                 
-				<!-- Book Level Categories: (1) Foundational; (2) Keystone; (3) Advanced; (4) Apex; (5) Esoteric -->
-				
                 <div class="netflix-row">
                     
                     <!-- Book 1 -->
@@ -444,7 +591,7 @@
                          data-desc="At the brink of a catastrophic world war, the greatest warrior of his age drops his weapons, paralyzed by grief. Time freezes on the battlefield of Kurukṣetra as his chariot driver, Lord Śrī Kṛṣṇa, reveals the ultimate mechanics of the universe. The <em>Bhagavad-gītā</em> is the definitive conversation on duty, the eternal soul, and the only path to spiritual liberation.">
                         
                         <div class="book-cover-wrapper">
-                            <img src="book covers/bg-cover.webp" alt="Bhagavad-gītā As It Is" class="book-cover" loading="lazy">
+                            <img src="book covers/bg-cover.webp" alt="Bhagavad-gītā As It Is" class="book-cover" decoding="async">
                         </div>
                     </div>
 
@@ -458,11 +605,11 @@
                          data-desc="In a society ruled by demons and driven by material exploitation, a five-year-old boy holds the key to absolute freedom. <em>Transcendental Teachings of Prahlāda Mahārāja</em> captures his secret classroom lectures on the rare opportunity of human life, the trap of family illusion, and the supreme necessity of finding our dearmost friend, the all-pervading Lord.">
                         
                         <div class="book-cover-wrapper">
-                            <img src="book covers/ttpm-cover.webp" alt="Transcendental Teachings of Prahlāda Mahārāja" class="book-cover" loading="lazy">
+                            <img src="book covers/ttpm-cover.webp" alt="Transcendental Teachings of Prahlāda Mahārāja" class="book-cover" decoding="async">
                         </div>
                     </div>
-					
-					<!-- Book 3 -->
+                    
+                    <!-- Book 3 -->
                     <div class="book-item downloadable-book"
                          data-filename="BBD-1972"
                          data-title="Beyond Birth and Death"
@@ -472,11 +619,11 @@
                          data-desc="The sands of your cosmic hourglass are slipping away, and your physical body is already marked for destruction. You have one lifetime to prepare for the ultimate examination: the exact moment of your death. When the last grain falls, your final thought will instantly lock in your next incarnation. <em>Beyond Birth and Death</em> is your emergency manual to beat the clock, conquer your senses, and escape the material universe before time runs out completely.">
                         
                         <div class="book-cover-wrapper">
-                            <img src="book covers/bbd-cover.webp" alt="Beyond Birth and Death" class="book-cover" loading="lazy">
+                            <img src="book covers/bbd-cover.webp" alt="Beyond Birth and Death" class="book-cover" decoding="async">
                         </div>
                     </div>
-					
-					<!-- Book 4 -->
+                    
+                    <!-- Book 4 -->
                     <div class="book-item downloadable-book"
                          data-filename="EJOP-1972"
                          data-title="Easy Journey to Other Planets"
@@ -486,11 +633,11 @@
                          data-desc="Trapped inside a dying material universe, humanity is wasting billions on rockets that will never reach the true edge of existence. Colliding the volatile frontier of anti-matter with transcendental knowledge, a spiritual revolutionary reveals how the soul can defy death, tear through the fabric of space-time, and ascend to immortal realms beyond imagination.">
                         
                         <div class="book-cover-wrapper">
-                            <img src="book covers/ejop-cover.webp" alt="Easy Journey to Other Planets" class="book-cover" loading="lazy">
+                            <img src="book covers/ejop-cover.webp" alt="Easy Journey to Other Planets" class="book-cover" decoding="async">
                         </div>
                     </div>
-					
-					<!-- Book 5 -->
+                    
+                    <!-- Book 5 -->
                     <div class="book-item downloadable-book"
                          data-filename="SBKC-1974"
                          data-title="The Scientific Basis of Kṛṣṇa Consciousness"
@@ -500,17 +647,17 @@
                          data-desc="From the perfect geometry of molecules to the precise mechanics of the solar system, the universe is the laboratory of a Supreme Engineer. Exposing the speculative flaws in Darwinian evolution and the empirical limits of modern physics, a Ph.D. chemist systematically dismantles the illusion of materialism. <em>The Scientific Basis of Kṛṣṇa Consciousness</em> proves that the eternal soul is the ultimate scientific discovery.">
                         
                         <div class="book-cover-wrapper">
-                            <img src="book covers/sbkc-cover.webp" alt="The Scientific Basis of Kṛṣṇa Consciousness" class="book-cover" loading="lazy">
+                            <img src="book covers/sbkc-cover.webp" alt="The Scientific Basis of Kṛṣṇa Consciousness" class="book-cover" decoding="async">
                         </div>
                     </div>
-					
+                    
                     <!-- Book 6 (Coming Soon Placeholder) -->
                     <div class="book-item">
                         <div class="book-cover-wrapper">
                             <div class="book-cover coming-soon-placeholder">
                                 <span>Coming Soon</span>
-                                <img src="images/logos/website/transparent/vanisagara-white.webp" alt="Vāṇīsāgara Logo" class="placeholder-logo logo-dark">
-                                <img src="images/logos/website/transparent/vanisagara-black.webp" alt="Vāṇīsāgara Logo" class="placeholder-logo logo-light">
+                                <img src="images/logos/website/transparent/vanisagara-white.webp" alt="Vāṇīsāgara Logo" class="placeholder-logo logo-dark" decoding="async">
+                                <img src="images/logos/website/transparent/vanisagara-black.webp" alt="Vāṇīsāgara Logo" class="placeholder-logo logo-light" decoding="async">
                             </div>
                         </div>
                     </div>
@@ -567,9 +714,8 @@
             <div class="modal-text-container">
                 <div class="modal-title">Important Notice</div>
                 <div class="modal-message info-text">
-                    Please note that this edition of the Bhagavad-gītā currently omits the General Index, Index of Sanskrit Verses, References, and Reviews.<br><br>
-                    As our inaugural project, it was digitized prior to the implementation of our advanced computational typesetting frameworks.<br><br>
-                    Future publications will launch comprehensively with complete indexing and reference materials. These omitted sections will be retroactively integrated into this volume upon the completion of the broader archive.
+                    <p>This edition omits the General Index, Index of Sanskrit Verses, References, and Reviews, as it was digitized prior to our automated typesetting framework.</p>
+                    <p>These sections will be retroactively added once the broader archive is complete.</p>
                 </div>
             </div>
             <div class="modal-actions">
@@ -579,7 +725,14 @@
     </div>
 
     <script>
-		document.addEventListener("DOMContentLoaded", () => {
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // --- 0.2 NON-BLOCKING IMAGE WARMUP ---
+            document.querySelectorAll('img').forEach(img => {
+                if (typeof img.decode === 'function') {
+                    img.decode().catch(() => {});
+                }
+            });
 
             // --- 0.5 THE TITANIUM PIXEL LOCK ---
             function setMobileHeight() {
@@ -615,7 +768,7 @@
                         mainContent.classList.add('page-exit');
                         setTimeout(() => {
                             window.location.href = target;
-                        }, 400); 
+                        }, 320); 
                     }
                 });
             });
@@ -652,7 +805,7 @@
                 document.getElementById('library-section').scrollIntoView({ behavior: 'smooth' });
             };
 
-            // --- 4. REAL-TIME DATABASE FETCH LOGIC ---
+            // --- 4. PARALLEL REAL-TIME DATABASE FETCH LOGIC ---
             function formatDownloadCount(num) {
                 if (num === 0) return "0 Downloads";
                 if (num === 1) return "1 Download"; 
@@ -677,11 +830,10 @@
                 const supabaseUrl = 'https://kjwtpsnlcqbnxrwclwyr.supabase.co';
                 const publicKey = 'sb_publishable_JnbZR8QXlz9UobvUllaC8g_AftASi9_'; 
 
-                const books = document.querySelectorAll('.book-item.downloadable-book');
+                const books = Array.from(document.querySelectorAll('.book-item.downloadable-book'));
                 
-                for (let book of books) {
+                await Promise.all(books.map(async (book) => {
                     const filename = book.getAttribute('data-filename');
-                    
                     try {
                         const safeFilename = encodeURIComponent(filename);
                         const url = `${supabaseUrl}/rest/v1/unique_downloads?select=book_id&book_id=eq.${safeFilename}`;
@@ -695,14 +847,12 @@
                             }
                         });
 
-                        if (!response.ok) {
-                            continue;
-                        }
+                        if (!response.ok) return;
 
                         const contentRange = response.headers.get('content-range');
                         let count = 0;
                         if (contentRange) {
-                            count = parseInt(contentRange.split('/')[1]);
+                            count = parseInt(contentRange.split('/')[1], 10);
                         } else {
                             const data = await response.json();
                             count = data.length;
@@ -717,10 +867,51 @@
                     } catch (error) {
                         // Suppressed error log for cleaner console
                     }
-                }
+                }));
             }
 
             fetchRealTimeDownloads();
+
+            // --- 4.5 TAG CONTEXT TOOLTIP MAPPER & TOUCH HANDLERS ---
+            const isTouchDevice = () => window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+            function clearActiveTooltips() {
+                document.querySelectorAll('.google-tag.tooltip-active').forEach(el => {
+                    el.classList.remove('tooltip-active');
+                });
+            }
+
+            function getTagTooltipText(tag, index) {
+                const normalized = tag.trim();
+                const levelMap = {
+                    'Foundational': 'Level 1 · Foundational',
+                    'Keystone': 'Level 2 · Keystone',
+                    'Advanced': 'Level 3 · Advanced',
+                    'Apex': 'Level 4 · Apex',
+                    'Esoteric': 'Level 5 · Esoteric'
+                };
+
+                if (levelMap[normalized]) {
+                    return levelMap[normalized];
+                }
+                if (/edition/i.test(normalized) || /^\d{4}$/.test(normalized)) {
+                    return 'Original Print Edition';
+                }
+                if (/download/i.test(normalized)) {
+                    return 'Unique PDF Downloads';
+                }
+                if (index === 0) {
+                    return 'Author';
+                }
+                return 'Book Metadata';
+            }
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.google-tag')) {
+                    clearActiveTooltips();
+                }
+            });
+            document.getElementById('netflixDesc').addEventListener('scroll', clearActiveTooltips, { passive: true });
 
             // --- 5. MODAL LOGIC ---
             const netflixModal = document.getElementById('netflixModal');
@@ -732,6 +923,7 @@
             window.closeAllModals = function(fromBackButton = false) {
                 netflixModal.classList.remove('active');
                 infoModal.classList.remove('active');
+                clearActiveTooltips();
                 if(currentActiveBook) {
                     currentActiveBook.classList.remove('locked-hover');
                     currentActiveBook = null;
@@ -764,6 +956,7 @@
 
             window.openInfoModal = function(event) {
                 event.stopPropagation(); 
+                clearActiveTooltips();
                 infoModal.classList.add('active');
             }
 
@@ -783,6 +976,10 @@
                 const tagsRaw = bookNode.getAttribute('data-tags');
                 const filename = bookNode.getAttribute('data-filename');
                 const hasInfo = bookNode.getAttribute('data-info');
+
+                // Warm banner image immediately when modal opens
+                const bannerPreload = new Image();
+                bannerPreload.src = banner;
                 
                 document.getElementById('netflixTitle').textContent = title;
                 document.getElementById('googleBanner').style.backgroundImage = `url('${banner}')`;
@@ -799,10 +996,27 @@
                 tagsContainer.innerHTML = ''; 
                 if (tagsRaw) {
                     const tags = JSON.parse(tagsRaw);
-                    tags.forEach(tag => {
+                    tags.forEach((tag, idx) => {
                         const span = document.createElement('span');
                         span.className = 'google-tag';
                         span.textContent = tag;
+
+                        const tooltip = document.createElement('span');
+                        tooltip.className = 'tag-tooltip';
+                        tooltip.textContent = getTagTooltipText(tag, idx);
+                        span.appendChild(tooltip);
+
+                        span.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            if (!isTouchDevice()) return;
+
+                            const wasActive = this.classList.contains('tooltip-active');
+                            clearActiveTooltips();
+                            if (!wasActive) {
+                                this.classList.add('tooltip-active');
+                            }
+                        });
+
                         tagsContainer.appendChild(span);
                     });
                 }
@@ -826,7 +1040,7 @@
                     }
                     
                     btnDownload.innerHTML = originalContent;
-                    const releaseBaseURL = 'https://github.com/iamluvy108/vanisagara/releases/download/v1.0/';
+                    const releaseBaseURL = 'https://dl.vanisagara.com/';
                     window.open(releaseBaseURL + filename + '.pdf', '_blank');
                     
                     closeAllModals();
@@ -861,8 +1075,8 @@
                     closeAllModals();
                 }
             });
-		
-			// --- 6. MOBILE HAMBURGER MENU LOGIC ---
+        
+            // --- 6. MOBILE HAMBURGER MENU LOGIC ---
             const hamburgerBtn = document.getElementById('hamburgerBtn');
             const mobileMenu = document.getElementById('mobileMenu');
             
@@ -937,7 +1151,7 @@
                     sessionStorage.setItem(scrollKey, window.scrollY);
                 }, 150);
             });
-		});
+        });
     </script>
 </body>
 </html>
