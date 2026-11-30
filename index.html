@@ -452,39 +452,38 @@
 
             /* NON-OVERLAPPING MOBILE HERO LAYOUT WITH CLEAN BOTTOM FADE */
             .hero {
-                position: relative;
-                z-index: 1;
-                height: auto !important;
-                min-height: 100svh !important;
-                max-height: none !important;
-                overflow: hidden;
-            }
+				position: relative;
+				z-index: 1;
+				height: auto !important;
+				min-height: 100svh !important;
+				max-height: none !important;
+				overflow: hidden;
+			}
 
-            .hero-container {
-                flex-direction: column;
-                text-align: center;
-                align-items: center;
-                justify-content: flex-start;
-                height: auto;
-                min-height: 100svh;
-                padding-top: calc(56px + 20px);
-                padding-bottom: 0;
-                padding-left: 5%;
-                padding-right: 5%;
-            }
+			.hero-container {
+				flex-direction: column;
+				text-align: center;
+				align-items: center;
+				justify-content: flex-start;
+				gap: 28px;
+				height: auto;
+				min-height: 100svh;
+				padding-top: calc(56px + 56px);
+				padding-bottom: 0;
+				padding-left: 5%;
+				padding-right: 5%;
+			}
 
-            .hero-content {
-                flex: 0 0 auto;
-                align-items: center;
-                max-width: 100%;
-                width: 100%;
-                z-index: 12;
-                padding-top: 0;
-                padding-bottom: 0;
-                margin-top: 8px;
-                transform: none;
-                margin-bottom: 0;
-            }
+			.hero-content {
+				flex: 0 0 auto;
+				align-items: center;
+				max-width: 100%;
+				width: 100%;
+				z-index: 12;
+				padding: 0;
+				margin: 0;
+				transform: none;
+			}
             
             .hero h1 { font-size: clamp(36px, 10.5vw, 56px); margin-bottom: 20px; }
             
@@ -493,22 +492,22 @@
             .divider { justify-content: center; margin-bottom: 24px; }
             
             .hero-image {
-                position: relative !important;
-                bottom: auto !important;
-                left: auto !important;
-                right: auto !important;
-                transform: none !important;
-                margin: 10px auto -6px auto;
-                height: auto;
-                max-height: 280px;
-                width: auto;
-                max-width: 82%;
-                object-fit: contain;
-                object-position: bottom center;
-                z-index: 2;
-                flex-shrink: 0;
-                filter: none;
-            }
+				position: relative !important;
+				bottom: auto !important;
+				left: auto !important;
+				right: auto !important;
+				transform: none !important;
+				margin: auto auto -6px auto;
+				height: auto;
+				max-height: 280px;
+				width: auto;
+				max-width: 82%;
+				object-fit: contain;
+				object-position: bottom center;
+				z-index: 2;
+				flex-shrink: 0;
+				filter: none;
+			}
 
             .hero::after {
                 content: '';
@@ -544,13 +543,26 @@
             
             .google-modal-box { border-radius: 28px; width: 92vw !important; max-height: 85vh; position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) scale(0.95) !important; }
             .modal-overlay.active .google-modal-box { transform: translate(-50%, -50%) scale(1) !important; }
-            .google-banner { height: 200px; overflow: visible !important; }
-            
-            .google-banner-fade { display: block; height: 115% !important; bottom: -18px !important; background: linear-gradient(to top, var(--modal-bg) 16%, rgba(32, 33, 36, 0.45) 55%, transparent 100%) !important; z-index: 4 !important; }
-            [data-theme="light"] .google-banner-fade { background: linear-gradient(to top, var(--modal-bg) 16%, rgba(255, 255, 255, 0.45) 55%, transparent 100%) !important; }
-            
-            /* ZERO PADDING ALIGNMENT FOR MOBILE TEXT OVERLAP */
-            .google-content { padding: 0 24px 24px 24px !important; margin-top: -16px; background: transparent !important; z-index: 5 !important; }
+            .google-banner {
+				height: 200px;
+				overflow: hidden !important;
+			}
+
+			.google-banner-fade {
+				display: block;
+				height: 75% !important;
+				bottom: 0 !important;
+				left: 0;
+				z-index: 1 !important;
+				background: linear-gradient(to top, var(--modal-bg) 0%, var(--modal-bg) 12%, transparent 100%) !important;
+			}
+
+			.google-content {
+				padding: 0 24px 24px 24px !important;
+				margin-top: -16px;
+				position: relative;
+				z-index: 2 !important;
+			}
             .google-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; margin-top: 0; position: relative; z-index: 6; }
             .google-tags { margin-bottom: 12px; }
             .google-actions { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 12px; }
