@@ -483,7 +483,6 @@
 				bottom: auto !important;
 				left: auto !important;
 				right: auto !important;
-				transform: none !important;
 				margin: 10px auto -6px auto;
 				height: auto;
 				max-height: 280px;
@@ -491,6 +490,8 @@
 				max-width: 82%;
 				object-fit: contain;
 				object-position: bottom center;
+				transform-origin: bottom center;
+				transform: scale(var(--prabhupada-scale, 1)) !important;
 				z-index: 2;
 				flex-shrink: 0;
 				filter: none;
@@ -782,6 +783,20 @@
             });
             
             setMobileHeight();
+			
+			function updateZoomScale() {
+				const scale = window.visualViewport ? window.visualViewport.scale : 1;
+				const isMobile = window.innerWidth <= 900;
+				const imgScale = isMobile && scale > 1 ? Math.max(0.45, 1 / scale) : 1;
+				document.documentElement.style.setProperty('--prabhupada-scale', imgScale.toFixed(3));
+			}
+
+			if (window.visualViewport) {
+				window.visualViewport.addEventListener('resize', updateZoomScale, { passive: true });
+				window.visualViewport.addEventListener('scroll', updateZoomScale, { passive: true });
+			}
+			window.addEventListener('resize', updateZoomScale, { passive: true });
+			updateZoomScale();
             
             // --- 1. PAGE TRANSITION LOGIC ---
             const mainContent = document.getElementById('main-content');
