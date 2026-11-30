@@ -464,10 +464,10 @@
                 flex-direction: column;
                 text-align: center;
                 align-items: center;
-                justify-content: space-between;
+                justify-content: flex-end;
                 height: auto;
                 min-height: 100svh;
-                padding-top: calc(56px + 24px);
+                padding-top: calc(56px + 32px);
                 padding-bottom: 0;
                 padding-left: 5%;
                 padding-right: 5%;
@@ -480,30 +480,25 @@
                 width: 100%;
                 z-index: 12;
                 padding-bottom: 0;
-                transform: none;
-                margin-bottom: 0;
+                transform: translateY(-36px);
+                margin-bottom: 2px;
             }
             
-            .hero h1 { font-size: clamp(36px, 10.5vw, 56px); margin-bottom: 16px; }
+            .hero h1 { font-size: clamp(36px, 10.5vw, 56px); margin-bottom: 20px; }
             
-            .hero p { font-size: 15px; margin-bottom: 20px; padding: 0 10px; line-height: 1.5; color: var(--text-primary); text-align: justify; text-justify: inter-word; hyphens: none; -webkit-hyphens: none; } 
+            .hero p { font-size: 15px; margin-bottom: 24px; padding: 0 10px; line-height: 1.5; color: var(--text-primary); text-align: justify; text-justify: inter-word; hyphens: none; -webkit-hyphens: none; } 
             
-            .divider { justify-content: center; margin-bottom: 20px; }
-
-            .btn-primary {
-                margin-bottom: 16px;
-            }
+            .divider { justify-content: center; margin-bottom: 24px; }
             
             .hero-image {
                 position: relative !important;
                 bottom: auto !important;
                 left: auto !important;
                 right: auto !important;
-                align-self: center;
                 transform: none !important;
-                margin: 0 auto -6px auto;
+                margin: 10px auto -6px auto;
                 height: auto;
-                max-height: 260px;
+                max-height: 280px;
                 width: auto;
                 max-width: 82%;
                 object-fit: contain;
