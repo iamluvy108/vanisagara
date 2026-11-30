@@ -467,7 +467,7 @@
                 justify-content: flex-end;
                 height: auto;
                 min-height: 100svh;
-                padding-top: calc(56px + 32px);
+                padding-top: calc(56px + 24px);
                 padding-bottom: 0;
                 padding-left: 5%;
                 padding-right: 5%;
@@ -479,9 +479,10 @@
                 max-width: 100%;
                 width: 100%;
                 z-index: 12;
+                padding-top: 0;
                 padding-bottom: 0;
-                transform: translateY(-36px);
-                margin-bottom: 2px;
+                transform: none;
+                margin-bottom: 0;
             }
             
             .hero h1 { font-size: clamp(36px, 10.5vw, 56px); margin-bottom: 20px; }
@@ -544,7 +545,8 @@
             .modal-overlay.active .google-modal-box { transform: translate(-50%, -50%) scale(1) !important; }
             .google-banner { height: 200px; }
             
-            .google-banner-fade { display: block; height: 75% !important; bottom: -2px !important; background: linear-gradient(to top, var(--modal-bg) 5%, transparent 100%) !important; }
+            .google-banner-fade { display: block; height: 100% !important; bottom: 0 !important; background: linear-gradient(to top, var(--modal-bg) 8%, rgba(32, 33, 36, 0.35) 55%, transparent 100%) !important; }
+            [data-theme="light"] .google-banner-fade { background: linear-gradient(to top, var(--modal-bg) 8%, rgba(255, 255, 255, 0.35) 55%, transparent 100%) !important; }
             
             /* ZERO PADDING ALIGNMENT FOR MOBILE TEXT OVERLAP */
             .google-content { padding: 0 24px 24px 24px !important; margin-top: -16px; }
